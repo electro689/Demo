@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B Plus Professional Unisex Salon — Pune</title>
+  <meta name="description" content="Pune's premier unisex salon. 4.9★ rated with 118+ reviews. Expert hair, skin, bridal & spa services at Urban Nest, Undri." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 for WebGL hero shader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Jost (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Tailwind custom config */
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Jost', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              300: '#F0D99A',
+              400: '#DBBA6E',
+              500: '#C9A55A',
+              600: '#A8833B',
+              700: '#7C5E25',
+            },
+            noir: {
+              900: '#07060A',
+              800: '#0E0C13',
+              700: '#15121C',
+              600: '#1E1A28',
+              500: '#2A2537',
+            },
+            cream: '#F8F1E4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── CSS Variables ──────────────────────────────────── */
+    :root {
+      --gold: #C9A55A;
+      --gold-light: #DBBA6E;
+      --gold-pale: #F0D99A;
+      --noir: #07060A;
+      --noir-2: #0E0C13;
+      --noir-3: #15121C;
+      --noir-4: #1E1A28;
+      --cream: #F8F1E4;
+      --cream-dim: #D9CCB8;
+      --glass-bg: rgba(201, 165, 90, 0.06);
+      --glass-border: rgba(201, 165, 90, 0.2);
+      --trans: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .light {
+      --gold: #B8912A;
+      --gold-light: #A07825;
+      --gold-pale: #7C5E25;
+      --noir: #FAF7F2;
+      --noir-2: #F0EBE1;
+      --noir-3: #E6DDCF;
+      --noir-4: #D9CCB8;
+      --cream: #1A1520;
+      --cream-dim: #3A3245;
+      --glass-bg: rgba(184, 145, 42, 0.07);
+      --glass-border: rgba(184, 145, 42, 0.25);
+    }
+
+    /* ── Base ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--noir);
+      color: var(--cream);
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* ── Typography ─────────────────────────────────────── */
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    /* ── Noise Texture Overlay ──────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .light body::before { opacity: 0.2; }
+
+    /* ── Section spacing ────────────────────────────────── */
+    section { position: relative; z-index: 1; }
+
+    /* ── Gold gradient text ─────────────────────────────── */
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 50%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Gold line divider ──────────────────────────────── */
+    .gold-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── Glass card ─────────────────────────────────────── */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ── Buttons ────────────────────────────────────────── */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 34px;
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold), var(--gold-light));
+      color: #07060A;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      position: relative; overflow: hidden;
+      transition: var(--trans);
+      cursor: pointer;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-110%) skewX(-15deg);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .btn-gold:hover::before { transform: translateX(110%) skewX(-15deg); }
+    .btn-gold:hover { box-shadow: 0 0 30px rgba(201,165,90,0.45); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 32px;
+      border: 1px solid var(--glass-border);
+      color: var(--gold);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.85rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      background: transparent;
+      transition: var(--trans);
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--glass-bg);
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(201,165,90,0.2);
+    }
+
+    /* ── Navbar ─────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(7, 6, 10, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding-top: 0 !important; padding-bottom: 0 !important;
+    }
+    .light #navbar.scrolled { background: rgba(248, 241, 228, 0.88); }
+    .nav-link {
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      font-weight: 500; color: var(--cream-dim);
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: var(--noir); /* fallback; shader canvas sits behind */
+      overflow: hidden;
+    }
+
+    /* WebGL shader canvas — fills the hero, behind all content */
+    #hero-shader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+      z-index: 0;
+      opacity: 0.55;           /* Dark mode: vivid but not blinding */
+      transition: opacity 0.6s ease;
+    }
+    /* Over the shader: dark vignette so text stays readable */
+    #hero-shader-overlay {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, rgba(7,6,10,0.75) 100%),
+        linear-gradient(180deg, rgba(7,6,10,0.55) 0%, rgba(7,6,10,0.2) 40%, rgba(7,6,10,0.7) 100%);
+      transition: background 0.6s ease;
+    }
+    /* Light mode — fade shader to near-invisible, swap vignette to cream */
+    .light #hero-shader-canvas { opacity: 0.09; }
+    .light #hero-shader-overlay {
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, rgba(250,247,242,0.88) 100%),
+        linear-gradient(180deg, rgba(250,247,242,0.72) 0%, rgba(250,247,242,0.3) 40%, rgba(250,247,242,0.85) 100%);
+    }
+
+    /* ── Liquid Glass Button ────────────────────────────── */
+    /* Primary "Book" CTA — liquid glass over shader */
+    .btn-liquid {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 36px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1),
+                  box-shadow 0.3s ease, filter 0.3s ease;
+      /* Liquid glass box-shadow — dark mode (mirrors component's dark: variant) */
+      box-shadow:
+        0 0 8px  rgba(0,0,0,0.03),
+        0 2px 6px rgba(0,0,0,0.08),
+        inset  3px  3px 0.5px -3.5px rgba(255,255,255,0.09),
+        inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85),
+        inset  1px  1px  1px  -0.5px rgba(255,255,255,0.6),
+        inset -1px -1px  1px  -0.5px rgba(255,255,255,0.6),
+        inset  0    0    6px   6px   rgba(255,255,255,0.12),
+        inset  0    0    2px   2px   rgba(255,255,255,0.06),
+        0 0 12px rgba(0,0,0,0.15);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+    /* Distortion layer — replicates backdrop-filter: url("#container-glass") */
+    .btn-liquid::before {
+      content: '';
+      position: absolute; inset: 0; z-index: -1;
+      backdrop-filter: url("#glass-filter") blur(3px) saturate(1.4);
+      -webkit-backdrop-filter: blur(3px) saturate(1.4);
+      border-radius: inherit;
+    }
+    /* Shimmer sweep on hover */
+    .btn-liquid::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg,
+        transparent 0%, rgba(255,255,255,0.18) 40%,
+        rgba(255,255,255,0.06) 60%, transparent 100%);
+      transform: translateX(-120%) skewX(-15deg);
+      transition: transform 0.55s cubic-bezier(0.23,1,0.32,1);
+    }
+    .btn-liquid:hover::after { transform: translateX(120%) skewX(-15deg); }
+    .btn-liquid:hover {
+      transform: scale(1.04) translateY(-2px);
+      box-shadow:
+        0 0 8px  rgba(0,0,0,0.03),
+        0 4px 18px rgba(0,0,0,0.18),
+        inset  3px  3px 0.5px -3.5px rgba(255,255,255,0.12),
+        inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.9),
+        inset  1px  1px  1px  -0.5px rgba(255,255,255,0.7),
+        inset -1px -1px  1px  -0.5px rgba(255,255,255,0.7),
+        inset  0    0    8px   8px   rgba(255,255,255,0.15),
+        inset  0    0    2px   2px   rgba(255,255,255,0.08),
+        0 0 24px rgba(201,165,90,0.3);
+      filter: brightness(1.08);
+    }
+    .btn-liquid:active { transform: scale(0.97); filter: brightness(0.95); }
+
+    /* Light mode — flip to dark shadow variant (component's non-dark shadows) */
+    .light .btn-liquid {
+      color: #1a1520;
+      text-shadow: none;
+      border-color: rgba(0,0,0,0.15);
+      box-shadow:
+        0 0 6px  rgba(0,0,0,0.03),
+        0 2px 6px rgba(0,0,0,0.08),
+        inset  3px  3px 0.5px -3px   rgba(0,0,0,0.9),
+        inset -3px -3px 0.5px -3px   rgba(0,0,0,0.85),
+        inset  1px  1px  1px  -0.5px rgba(0,0,0,0.6),
+        inset -1px -1px  1px  -0.5px rgba(0,0,0,0.6),
+        inset  0    0    6px   6px   rgba(0,0,0,0.12),
+        inset  0    0    2px   2px   rgba(0,0,0,0.06),
+        0 0 12px rgba(255,255,255,0.15);
+    }
+    .light .btn-liquid:hover {
+      box-shadow:
+        0 0 6px  rgba(0,0,0,0.03),
+        0 4px 18px rgba(0,0,0,0.14),
+        inset  3px  3px 0.5px -3px   rgba(0,0,0,1),
+        inset -3px -3px 0.5px -3px   rgba(0,0,0,0.9),
+        inset  1px  1px  1px  -0.5px rgba(0,0,0,0.7),
+        inset -1px -1px  1px  -0.5px rgba(0,0,0,0.7),
+        inset  0    0    8px   8px   rgba(0,0,0,0.14),
+        inset  0    0    2px   2px   rgba(0,0,0,0.08),
+        0 0 24px rgba(184,145,42,0.25);
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 400px; height: 400px; right: -80px; top: 10%;
+      background: radial-gradient(circle, rgba(201,165,90,0.12) 0%, transparent 70%);
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 250px; height: 250px; left: 5%; bottom: 20%;
+      background: radial-gradient(circle, rgba(201,165,90,0.07) 0%, transparent 70%);
+      animation-delay: -3s;
+    }
+    .orb-3 {
+      width: 180px; height: 180px; right: 25%; top: 60%;
+      background: radial-gradient(circle, rgba(201,165,90,0.06) 0%, transparent 70%);
+      animation-delay: -5s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      33% { transform: translateY(-20px) scale(1.03); }
+      66% { transform: translateY(10px) scale(0.97); }
+    }
+
+    /* Scissors decoration */
+    .scissors-deco {
+      font-size: 4rem; opacity: 0.06;
+      position: absolute; animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hero badge */
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      border-radius: 100px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Star rating ────────────────────────────────────── */
+    .stars { color: #F0D99A; letter-spacing: -1px; }
+
+    /* ── Service Cards ──────────────────────────────────── */
+    .service-card {
+      position: relative; overflow: hidden;
+      border-radius: 4px;
+      transition: var(--trans);
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(201,165,90,0.18), 0 0 0 1px rgba(201,165,90,0.2);
+    }
+    .service-card .card-icon {
+      font-size: 2.5rem;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .service-card:hover .card-icon { transform: scale(1.15) rotate(-5deg); }
+    .service-card .card-glow {
+      position: absolute; inset: 0; opacity: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(201,165,90,0.12) 0%, transparent 70%);
+      transition: opacity 0.4s ease;
+    }
+    .service-card:hover .card-glow { opacity: 1; }
+
+    /* ── Stats counter ──────────────────────────────────── */
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 600; line-height: 1;
+    }
+
+    /* ── Testimonials ───────────────────────────────────── */
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .testimonial-card {
+      flex: 0 0 100%;
+      padding: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .testimonial-card { flex: 0 0 50%; }
+    }
+    @media (min-width: 1024px) {
+      .testimonial-card { flex: 0 0 33.333%; }
+    }
+
+    /* ── Gallery ────────────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 180px;
+      gap: 8px;
+    }
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 2px;
+      background: var(--noir-3);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(2) { grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(7,6,10,0.85) 100%);
+      opacity: 0; transition: opacity 0.4s ease;
+      display: flex; align-items: flex-end; padding: 1.2rem;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gallery-item .gallery-icon {
+      font-size: 2rem; transition: var(--trans);
+    }
+    .gallery-item:hover .gallery-icon { transform: scale(1.1); }
+
+    /* ── Contact form ───────────────────────────────────── */
+    .form-group { position: relative; }
+    .form-input {
+      width: 100%; padding: 16px 16px 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 2px;
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,165,90,0.1);
+    }
+    .form-label {
+      position: absolute; top: 14px; left: 16px;
+      color: var(--cream-dim);
+      font-size: 0.85rem; letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .form-input:focus ~ .form-label,
+    .form-input:not(:placeholder-shown) ~ .form-label {
+      top: 6px; font-size: 0.7rem;
+      color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .form-input::placeholder { color: transparent; }
+
+    /* Success animation */
+    @keyframes success-pop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-icon { animation: success-pop 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+    /* ── Scroll animations ──────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-left.in-view { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-right.in-view { opacity: 1; transform: translateX(0); }
+    .reveal-scale {
+      opacity: 0; transform: scale(0.9);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal-scale.in-view { opacity: 1; transform: scale(1); }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ── Mobile menu ────────────────────────────────────── */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(7,6,10,0.97);
+      backdrop-filter: blur(20px);
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .light #mobile-menu { background: rgba(248,241,228,0.97); }
+    #mobile-menu.open { transform: translateX(0); }
+
+    /* ── Floating action buttons ────────────────────────── */
+    .fab {
+      position: fixed; right: 24px;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      cursor: pointer; transition: var(--trans); z-index: 50;
+    }
+    .fab:hover { transform: scale(1.12); }
+    #fab-wa { bottom: 90px; background: #25D366; }
+    #fab-call { bottom: 28px; background: linear-gradient(135deg, var(--gold-pale), var(--gold)); }
+
+    /* ── Dark/Light toggle ──────────────────────────────── */
+    #theme-toggle {
+      width: 42px; height: 22px;
+      background: var(--glass-border);
+      border-radius: 100px; position: relative;
+      cursor: pointer; transition: background 0.3s;
+      border: 1px solid var(--glass-border);
+    }
+    #theme-toggle::before {
+      content: ''; position: absolute;
+      top: 2px; left: 2px;
+      width: 16px; height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+    .light #theme-toggle::before { transform: translateX(20px); }
+
+    /* ── Section bg variants ────────────────────────────── */
+    .bg-section-alt {
+      background: linear-gradient(180deg, var(--noir) 0%, var(--noir-2) 50%, var(--noir) 100%);
+    }
+    .light .bg-section-alt {
+      background: linear-gradient(180deg, #F8F1E4 0%, #EDE5D5 50%, #F8F1E4 100%);
+    }
+
+    /* ── Map placeholder ────────────────────────────────── */
+    .map-placeholder {
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,165,90,0.08) 39px, rgba(201,165,90,0.08) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,165,90,0.08) 39px, rgba(201,165,90,0.08) 40px),
+        var(--noir-3);
+    }
+
+    /* ── Why Choose Us icons ────────────────────────────── */
+    .why-icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      transition: var(--trans);
+    }
+    .why-item:hover .why-icon {
+      background: rgba(201,165,90,0.15);
+      border-color: var(--gold);
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    /* ── Marquee ────────────────────────────────────────── */
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ── Misc ───────────────────────────────────────────── */
+    .dot-gold {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--cream);
+    }
+    .light .section-title { color: var(--cream); }
+
+    /* ── Scrollbar ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--noir); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+    /* ── Light mode overrides ───────────────────────────── */
+    .light .form-input { color: var(--cream); }
+    .light .form-label { color: var(--cream-dim); }
+    .light .nav-link { color: var(--cream-dim); }
+  </style>
+</head>
+
+<body id="body">
+
+<!-- ████████████████████████████████████████████
+     NAVBAR
+     ████████████████████████████████████████████ -->
+<nav id="navbar" class="py-5 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 border border-gold-500 flex items-center justify-center
+                  group-hover:bg-gold-500 transition-all duration-300">
+        <span class="font-display text-xl font-bold text-gold-500
+                     group-hover:text-noir-900 transition-colors duration-300">B</span>
+      </div>
+      <div>
+        <div class="font-display text-sm font-semibold tracking-wider" style="color:var(--cream)">
+          B Plus
+        </div>
+        <div class="text-[9px] tracking-[0.2em] uppercase" style="color:var(--gold)">
+          Professional Salon
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#why-us" class="nav-link">Why Us</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-4">
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" aria-label="Toggle dark/light mode"
+              onclick="toggleTheme()"></button>
+
+      <!-- Book CTA (desktop) -->
+      <a href="tel:08310970282"
+         class="hidden md:inline-flex btn-gold text-xs py-2.5 px-5">
+        📞 Book Now
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button id="hamburger" onclick="toggleMenu()"
+              class="lg:hidden w-8 h-8 flex flex-col justify-center gap-1.5">
+        <span class="hamburger-line w-full h-px bg-current transition-all duration-300"
+              style="background:var(--gold)"></span>
+        <span class="hamburger-line w-2/3 h-px bg-current transition-all duration-300"
+              style="background:var(--gold)"></span>
+        <span class="hamburger-line w-1/2 h-px bg-current transition-all duration-300"
+              style="background:var(--gold)"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ████████████████████████████████████████████
+     MOBILE MENU
+     ████████████████████████████████████████████ -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="flex flex-col h-full px-8 pt-20 pb-10">
+    <button onclick="toggleMenu()"
+            class="absolute top-6 right-6 text-2xl"
+            style="color:var(--gold)" aria-label="Close menu">✕</button>
+
+    <div class="flex flex-col gap-8 mt-8">
+      <a href="#services"  onclick="toggleMenu()" class="font-display text-4xl font-medium"
+         style="color:var(--cream)">Services</a>
+      <a href="#why-us"    onclick="toggleMenu()" class="font-display text-4xl font-medium"
+         style="color:var(--cream)">Why Us</a>
+      <a href="#gallery"   onclick="toggleMenu()" class="font-display text-4xl font-medium"
+         style="color:var(--cream)">Gallery</a>
+      <a href="#testimonials" onclick="toggleMenu()" class="font-display text-4xl font-medium"
+         style="color:var(--cream)">Reviews</a>
+      <a href="#contact"   onclick="toggleMenu()" class="font-display text-4xl font-medium"
+         style="color:var(--cream)">Contact</a>
+    </div>
+
+    <div class="mt-auto">
+      <a href="tel:08310970282" class="btn-gold w-full justify-center text-sm">
+        📞 Call Us — 083109 70282
+      </a>
+      <p class="text-center text-xs mt-4" style="color:var(--cream-dim)">
+        Open Daily · Until 10 PM
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████████████
+     HERO SECTION
+     ████████████████████████████████████████████ -->
+<section id="hero" class="relative">
+  <!-- ░░ WebGL Shader Canvas (ported from WebGLShader React component) ░░ -->
+  <canvas id="hero-shader-canvas"></canvas>
+  <!-- Vignette / readability overlay (adapts with light/dark) -->
+  <div id="hero-shader-overlay"></div>
+
+  <!-- Background orbs (still sit above shader, below content) -->
+  <div class="orb orb-1" style="z-index:2"></div>
+  <div class="orb orb-2" style="z-index:2"></div>
+  <div class="orb orb-3" style="z-index:2"></div>
+
+  <!-- SVG Glass Filter (used by liquid button backdrop-filter) -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="glass-filter" x="0%" y="0%" width="100%" height="100%"
+              color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05"
+                      numOctaves="1" seed="1" result="turbulence"/>
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise"
+                           scale="70" xChannelSelector="R" yChannelSelector="B"
+                           result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/>
+        <feComposite in="finalBlur" in2="finalBlur" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Decorative scissors -->
+  <div class="scissors-deco" style="position:absolute;right:8%;top:15%;font-size:6rem;z-index:2">✂</div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-32 md:py-40 relative" style="z-index:3">
+    <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-16">
+
+      <!-- LEFT: Text content -->
+      <div class="xl:max-w-2xl">
+        <!-- Badge -->
+        <div class="hero-badge reveal mb-6 inline-flex">
+          <span class="dot-gold"></span>
+          Pune's Premier Unisex Salon — Est. Urban Nest, Undri
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.0]
+                   mb-6 reveal delay-1"
+            style="color:var(--cream)">
+          Where Beauty
+          <em class="gold-text not-italic block">Meets Art</em>
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="text-base md:text-lg font-light leading-relaxed mb-8 reveal delay-2 max-w-xl"
+           style="color:var(--cream-dim)">
+          Step into Pune's most-loved salon experience — 4.9★ rated by 118+ guests.
+          Expert stylists, luxurious treatments, and a sanctuary crafted just for you.
+        </p>
+
+        <!-- Stars + count -->
+        <div class="flex flex-wrap items-center gap-3 mb-10 reveal delay-3">
+          <span class="stars text-xl">★★★★★</span>
+          <span class="text-sm font-medium" style="color:var(--gold)">4.9</span>
+          <span class="text-sm" style="color:var(--cream-dim)">· 118 Google Reviews</span>
+          <span class="text-sm" style="color:var(--cream-dim)">· Pune, Maharashtra</span>
+        </div>
+
+        <!-- CTAs — Liquid Glass primary + outline secondary -->
+        <div class="flex flex-wrap gap-4 reveal delay-4">
+          <!-- PRIMARY: Liquid Glass Button (from WebGL demo) -->
+          <a href="tel:08310970282" class="btn-liquid">
+            ✂ Book Appointment
+          </a>
+          <!-- SECONDARY: existing outline style -->
+          <a href="#services" class="btn-outline" style="border-radius:100px">
+            Explore Services →
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Service mini cards — only on xl screens -->
+      <div class="hidden xl:flex flex-col gap-4 flex-shrink-0">
+        <div class="glass rounded-sm p-5 reveal-right delay-2 w-52">
+          <div class="text-2xl mb-2">💇</div>
+          <div class="text-sm font-medium mb-0.5" style="color:var(--cream)">Hair Styling</div>
+          <div class="text-xs" style="color:var(--cream-dim)">Cut · Color · Keratin</div>
+        </div>
+        <div class="glass rounded-sm p-5 reveal-right delay-3 w-52">
+          <div class="text-2xl mb-2">💅</div>
+          <div class="text-sm font-medium mb-0.5" style="color:var(--cream)">Nail Art</div>
+          <div class="text-xs" style="color:var(--cream-dim)">Mani · Pedi · Gel</div>
+        </div>
+        <div class="glass rounded-sm p-5 reveal-right delay-4 w-52">
+          <div class="text-2xl mb-2">👰</div>
+          <div class="text-sm font-medium mb-0.5" style="color:var(--cream)">Bridal Package</div>
+          <div class="text-xs" style="color:var(--cream-dim)">Complete Makeover</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2
+              animate-bounce" style="z-index:3">
+    <span class="text-xs tracking-widest uppercase" style="color:var(--cream-dim);font-size:0.65rem">Scroll</span>
+    <div class="w-px h-10" style="background:linear-gradient(180deg,var(--gold),transparent)"></div>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     MARQUEE STRIP
+     ████████████████████████████████████████████ -->
+<div class="overflow-hidden py-4 border-y" style="border-color:var(--glass-border);background:var(--glass-bg)">
+  <div class="marquee-track">
+    <!-- Items repeated twice for seamless loop -->
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Hair Styling</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Bridal Makeup</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Skin Care</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Nail Art</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Spa & Wellness</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Mehendi</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Threading</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Waxing</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Keratin Treatment</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Men's Grooming</span>
+    <!-- Duplicate -->
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Hair Styling</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Bridal Makeup</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Skin Care</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Nail Art</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Spa & Wellness</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Mehendi</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Threading</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Waxing</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--gold)">✦ Keratin Treatment</span>
+    <span class="text-sm tracking-widest uppercase" style="color:var(--cream-dim)">✦ Men's Grooming</span>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████████████
+     STATS SECTION
+     ████████████████████████████████████████████ -->
+<section class="py-20 bg-section-alt">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal">
+        <div class="stat-num gold-text" data-target="118">0</div>
+        <div class="text-xs tracking-widest uppercase mt-2" style="color:var(--cream-dim)">
+          Google Reviews
+        </div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="stat-num gold-text">4.9</div>
+        <div class="text-xs tracking-widest uppercase mt-2" style="color:var(--cream-dim)">
+          Star Rating ★
+        </div>
+      </div>
+      <div class="reveal delay-2">
+        <div class="stat-num gold-text" data-target="500">0</div>
+        <div class="text-xs tracking-widest uppercase mt-2" style="color:var(--cream-dim)">
+          Happy Clients
+        </div>
+      </div>
+      <div class="reveal delay-3">
+        <div class="stat-num gold-text" data-target="20">0</div>
+        <div class="text-xs tracking-widest uppercase mt-2" style="color:var(--cream-dim)">
+          Expert Services
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     SERVICES SECTION
+     ████████████████████████████████████████████ -->
+<section id="services" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <p class="section-label reveal mb-3">What We Offer</p>
+      <div class="gold-line reveal delay-1 mb-6"></div>
+      <h2 class="section-title reveal delay-2">
+        Our <em class="gold-text not-italic">Premium</em> Services
+      </h2>
+      <p class="mt-4 text-base max-w-xl mx-auto reveal delay-3"
+         style="color:var(--cream-dim)">
+        Every service crafted with precision, passion, and the finest products —
+        because you deserve nothing less than extraordinary.
+      </p>
+    </div>
+
+    <!-- Service grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Hair Services -->
+      <div class="service-card glass p-8 reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">💇‍♀️</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Hair Styling
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          Expert cuts, vibrant colors, balayage, keratin smoothing, and creative styling.
+          Personalized to your face shape and personality.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Haircut</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Color</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Keratin</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Balayage</span>
+        </div>
+      </div>
+
+      <!-- Skin Care -->
+      <div class="service-card glass p-8 reveal delay-1">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">✨</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Skin Care
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          Rejuvenating facials, clean-ups, de-tans, and premium skin treatments.
+          Restore your natural glow with our expert estheticians.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Facial</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Clean-up</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">De-tan</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Bleach</span>
+        </div>
+      </div>
+
+      <!-- Nail Art -->
+      <div class="service-card glass p-8 reveal delay-2">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">💅</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Nail Art & Care
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          From classic manicures to intricate nail art designs.
+          Gel extensions, French tips, and seasonal nail trends.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Manicure</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Pedicure</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Gel</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Nail Art</span>
+        </div>
+      </div>
+
+      <!-- Bridal -->
+      <div class="service-card glass p-8 reveal delay-1">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">👰</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Bridal Package
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          Complete bridal transformations for your most special day.
+          Hair, makeup, mehendi, and pre-bridal treatments curated just for you.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Makeup</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Mehendi</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Pre-Bridal</span>
+        </div>
+      </div>
+
+      <!-- Spa -->
+      <div class="service-card glass p-8 reveal delay-2">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">🧖</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Spa & Wellness
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          Indulge in our luxurious spa treatments — full body massages,
+          head spa, aromatherapy, and deep relaxation rituals.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Massage</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Head Spa</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Body Wrap</span>
+        </div>
+      </div>
+
+      <!-- Men's Grooming -->
+      <div class="service-card glass p-8 reveal delay-3">
+        <div class="card-glow"></div>
+        <div class="card-icon mb-5">👔</div>
+        <h3 class="font-display text-2xl font-semibold mb-3" style="color:var(--cream)">
+          Men's Grooming
+        </h3>
+        <p class="text-sm leading-relaxed mb-5" style="color:var(--cream-dim)">
+          Sharp haircuts, beard styling, clean shaves, and complete grooming packages.
+          Look sharp, feel confident — every single day.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Haircut</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Beard</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Clean Shave</span>
+          <span class="text-xs px-2 py-1 rounded-full" style="background:var(--glass-bg);color:var(--gold);border:1px solid var(--glass-border)">Waxing</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     WHY CHOOSE US
+     ████████████████████████████████████████████ -->
+<section id="why-us" class="py-24 bg-section-alt">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <p class="section-label reveal mb-3">Why B Plus</p>
+        <div class="gold-line reveal delay-1 mb-6" style="margin-left:0"></div>
+        <h2 class="section-title reveal delay-2 mb-6">
+          Pune Trusts Us<br>
+          <em class="gold-text not-italic">Every Single Visit</em>
+        </h2>
+        <p class="text-base leading-relaxed reveal delay-3" style="color:var(--cream-dim)">
+          With a near-perfect 4.9★ rating from 118 verified Google reviews,
+          B Plus Professional Salon isn't just a beauty destination — it's a community of
+          satisfied clients who keep coming back. Here's what sets us apart:
+        </p>
+      </div>
+
+      <!-- Right: Grid of reasons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <div class="why-item flex gap-4 items-start reveal">
+          <div class="why-icon flex-shrink-0">⭐</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              4.9★ Rated
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Consistently rated near-perfect by 118+ genuine Google reviewers in Pune.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item flex gap-4 items-start reveal delay-1">
+          <div class="why-icon flex-shrink-0">👩‍🎨</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              Expert Stylists
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Trained professionals who stay updated with the latest trends and techniques.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item flex gap-4 items-start reveal delay-2">
+          <div class="why-icon flex-shrink-0">🧴</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              Premium Products
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Only the finest international and professional-grade products used.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item flex gap-4 items-start reveal delay-3">
+          <div class="why-icon flex-shrink-0">🕙</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              Open Until 10 PM
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Convenient late hours so you can look your best after a long day.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item flex gap-4 items-start reveal delay-2">
+          <div class="why-icon flex-shrink-0">🏆</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              Unisex Expertise
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Equally excellent services for men, women, and every style identity.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item flex gap-4 items-start reveal delay-3">
+          <div class="why-icon flex-shrink-0">📍</div>
+          <div>
+            <h4 class="font-display text-lg font-semibold mb-1" style="color:var(--cream)">
+              Prime Location
+            </h4>
+            <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+              Conveniently located at Urban Nest, near Burger King, Undri, Pune.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     GALLERY SECTION
+     ████████████████████████████████████████████ -->
+<section id="gallery" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <p class="section-label reveal mb-3">Our Work</p>
+      <div class="gold-line reveal delay-1 mb-6"></div>
+      <h2 class="section-title reveal delay-2">
+        A Glimpse Into<br>
+        <em class="gold-text not-italic">Our Craft</em>
+      </h2>
+    </div>
+
+    <!-- Masonry-style gallery grid -->
+    <div class="gallery-grid reveal">
+      <!-- Each item is a styled placeholder with service label -->
+      <div class="gallery-item">
+        <div class="w-full h-full flex items-center justify-center">
+          <div class="gallery-icon">💇‍♀️</div>
+        </div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Hair Color</span>
+        </div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,90,0.07),rgba(14,12,19,0.8))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3">💇‍♀️</div>
+      </div>
+
+      <div class="gallery-item" style="grid-row:span 2">
+        <div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(201,165,90,0.1),rgba(7,6,10,0.7))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:0.25">👰</div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Bridal Glam</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,90,0.05),rgba(14,12,19,0.75))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3">✨</div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Skin Glow</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,90,0.08),rgba(7,6,10,0.8))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3">💅</div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Nail Art</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" style="grid-column:span 2">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,90,0.06),rgba(14,12,19,0.75))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:0.25">🧖</div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Spa & Relaxation</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,90,0.09),rgba(7,6,10,0.8))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3">👔</div>
+        <div class="overlay">
+          <span class="text-xs uppercase tracking-widest" style="color:var(--gold)">Men's Grooming</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-sm mt-8 reveal" style="color:var(--cream-dim)">
+      Follow us on
+      <a href="https://www.instagram.com/bplus_unisex_salon/" target="_blank"
+         class="text-gold-400 hover:text-gold-300 transition-colors underline underline-offset-2">
+        @bplus_unisex_salon
+      </a>
+      for daily inspiration ✨
+    </p>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     TESTIMONIALS
+     ████████████████████████████████████████████ -->
+<section id="testimonials" class="py-24 bg-section-alt overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <p class="section-label reveal mb-3">Client Love</p>
+      <div class="gold-line reveal delay-1 mb-6"></div>
+      <h2 class="section-title reveal delay-2">
+        What Our Guests<br>
+        <em class="gold-text not-italic">Are Saying</em>
+      </h2>
+    </div>
+
+    <!-- Carousel wrapper -->
+    <div class="relative" id="testimonial-wrapper">
+      <div class="overflow-hidden" id="testimonial-container">
+        <div class="testimonial-track" id="testimonial-track">
+
+          <!-- Review 1 -->
+          <div class="testimonial-card px-3">
+            <div class="glass rounded-sm p-7 h-full">
+              <div class="stars text-lg mb-4">★★★★★</div>
+              <p class="font-display text-lg italic leading-relaxed mb-6"
+                 style="color:var(--cream)">
+                "Very good service and experience staff. The best salon in Undri area,
+                highly recommended!"
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                     style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--gold)">S</div>
+                <div>
+                  <div class="text-sm font-medium" style="color:var(--cream)">Sneha P.</div>
+                  <div class="text-xs" style="color:var(--cream-dim)">Google Review</div>
+                </div>
+                <div class="ml-auto text-xs" style="color:var(--gold)">✓ Verified</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="testimonial-card px-3">
+            <div class="glass rounded-sm p-7 h-full">
+              <div class="stars text-lg mb-4">★★★★★</div>
+              <p class="font-display text-lg italic leading-relaxed mb-6"
+                 style="color:var(--cream)">
+                "Best saloon, best place for hair cut. The staff is professional and friendly.
+                Will definitely come back!"
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                     style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--gold)">R</div>
+                <div>
+                  <div class="text-sm font-medium" style="color:var(--cream)">Rahul M.</div>
+                  <div class="text-xs" style="color:var(--cream-dim)">Google Review</div>
+                </div>
+                <div class="ml-auto text-xs" style="color:var(--gold)">✓ Verified</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="testimonial-card px-3">
+            <div class="glass rounded-sm p-7 h-full">
+              <div class="stars text-lg mb-4">★★★★★</div>
+              <p class="font-display text-lg italic leading-relaxed mb-6"
+                 style="color:var(--cream)">
+                "Amazing experience! The facial was so relaxing and my skin looks absolutely
+                glowing. The staff really knows their craft."
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                     style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--gold)">P</div>
+                <div>
+                  <div class="text-sm font-medium" style="color:var(--cream)">Priya K.</div>
+                  <div class="text-xs" style="color:var(--cream-dim)">Google Review</div>
+                </div>
+                <div class="ml-auto text-xs" style="color:var(--gold)">✓ Verified</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="testimonial-card px-3">
+            <div class="glass rounded-sm p-7 h-full">
+              <div class="stars text-lg mb-4">★★★★★</div>
+              <p class="font-display text-lg italic leading-relaxed mb-6"
+                 style="color:var(--cream)">
+                "Got my bridal makeup done here — absolutely stunning! They understood
+                exactly what I wanted and delivered beyond expectations."
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                     style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--gold)">A</div>
+                <div>
+                  <div class="text-sm font-medium" style="color:var(--cream)">Anjali S.</div>
+                  <div class="text-xs" style="color:var(--cream-dim)">Google Review</div>
+                </div>
+                <div class="ml-auto text-xs" style="color:var(--gold)">✓ Verified</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="testimonial-card px-3">
+            <div class="glass rounded-sm p-7 h-full">
+              <div class="stars text-lg mb-4">★★★★★</div>
+              <p class="font-display text-lg italic leading-relaxed mb-6"
+                 style="color:var(--cream)">
+                "Perfect haircut every single time! Great value for money, hygienic premises,
+                and the staff is super courteous. My go-to salon in Pune."
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                     style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--gold)">V</div>
+                <div>
+                  <div class="text-sm font-medium" style="color:var(--cream)">Vikas T.</div>
+                  <div class="text-xs" style="color:var(--cream-dim)">Google Review</div>
+                </div>
+                <div class="ml-auto text-xs" style="color:var(--gold)">✓ Verified</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end track -->
+      </div>
+
+      <!-- Arrows -->
+      <button id="prev-btn" onclick="moveCarousel(-1)" aria-label="Previous"
+              class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4
+                     w-10 h-10 rounded-full glass flex items-center justify-center
+                     hover:border-gold-500 transition-all duration-300 hidden md:flex"
+              style="color:var(--gold)">‹</button>
+      <button id="next-btn" onclick="moveCarousel(1)" aria-label="Next"
+              class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4
+                     w-10 h-10 rounded-full glass flex items-center justify-center
+                     hover:border-gold-500 transition-all duration-300 hidden md:flex"
+              style="color:var(--gold)">›</button>
+    </div>
+
+    <!-- Dots -->
+    <div id="carousel-dots" class="flex justify-center gap-2 mt-8"></div>
+
+    <!-- Overall rating badge -->
+    <div class="flex justify-center mt-10 reveal">
+      <div class="glass inline-flex items-center gap-4 px-8 py-4 rounded-sm">
+        <div class="text-center">
+          <div class="font-display text-4xl font-semibold" style="color:var(--gold)">4.9</div>
+          <div class="stars text-sm">★★★★★</div>
+        </div>
+        <div class="w-px h-10" style="background:var(--glass-border)"></div>
+        <div>
+          <div class="text-sm font-medium" style="color:var(--cream)">118 Reviews</div>
+          <div class="text-xs" style="color:var(--cream-dim)">on Google</div>
+        </div>
+        <div class="w-px h-10" style="background:var(--glass-border)"></div>
+        <div>
+          <a href="https://maps.google.com" target="_blank"
+             class="text-xs uppercase tracking-widest transition-colors hover:underline"
+             style="color:var(--gold)">View All →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     CONTACT SECTION
+     ████████████████████████████████████████████ -->
+<section id="contact" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <p class="section-label reveal mb-3">Get In Touch</p>
+      <div class="gold-line reveal delay-1 mb-6"></div>
+      <h2 class="section-title reveal delay-2">
+        Book Your<br>
+        <em class="gold-text not-italic">Experience Today</em>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+
+      <!-- Left: Contact Info + Map -->
+      <div class="reveal-left">
+        <!-- Info -->
+        <div class="space-y-5 mb-8">
+          <div class="flex gap-4 items-start">
+            <div class="w-10 h-10 glass rounded-sm flex items-center justify-center flex-shrink-0 text-lg">
+              📍
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-widest mb-1" style="color:var(--gold)">Address</div>
+              <p class="text-sm leading-relaxed" style="color:var(--cream)">
+                Shop 117, First Floor, Urban Nest by VTP Group,<br>
+                Katraj-Hadapsar Bypass Road, near Burger King,<br>
+                Undri, Pune, Maharashtra 411060
+              </p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-10 h-10 glass rounded-sm flex items-center justify-center flex-shrink-0 text-lg">
+              📞
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-widest mb-1" style="color:var(--gold)">Phone</div>
+              <a href="tel:08310970282" class="text-sm hover:text-gold-400 transition-colors"
+                 style="color:var(--cream)">083109 70282</a>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-10 h-10 glass rounded-sm flex items-center justify-center flex-shrink-0 text-lg">
+              🕙
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-widest mb-1" style="color:var(--gold)">Hours</div>
+              <p class="text-sm" style="color:var(--cream)">
+                Open Daily · <span style="color:var(--gold)">Until 10:00 PM</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-placeholder rounded-sm overflow-hidden relative" style="height:260px">
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+            <div class="text-4xl">📍</div>
+            <div class="text-sm font-medium" style="color:var(--gold)">B Plus Professional Salon</div>
+            <div class="text-xs text-center px-4" style="color:var(--cream-dim)">
+              Urban Nest, Undri, Pune
+            </div>
+            <a href="https://maps.google.com/?q=Shop+117+Urban+Nest+VTP+Undri+Pune"
+               target="_blank"
+               class="btn-outline text-xs py-2 px-4 mt-2">
+              Open in Maps →
+            </a>
+          </div>
+          <div class="absolute inset-0" style="border:1px solid var(--glass-border);border-radius:2px"></div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="reveal-right">
+        <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-5">
+          <!-- Name -->
+          <div class="form-group">
+            <input type="text" id="name" name="name" class="form-input" placeholder="Your Name"
+                   required autocomplete="name" />
+            <label for="name" class="form-label">Your Name</label>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="Phone Number"
+                   required autocomplete="tel" />
+            <label for="phone" class="form-label">Phone Number</label>
+          </div>
+
+          <!-- Service -->
+          <div class="form-group">
+            <select id="service" name="service" class="form-input"
+                    style="padding-top:14px;padding-bottom:8px"
+                    required>
+              <option value="" disabled selected></option>
+              <option value="hair">Hair Styling</option>
+              <option value="skin">Skin Care &amp; Facial</option>
+              <option value="nails">Nail Art &amp; Care</option>
+              <option value="bridal">Bridal Package</option>
+              <option value="spa">Spa &amp; Wellness</option>
+              <option value="mens">Men's Grooming</option>
+              <option value="other">Other</option>
+            </select>
+            <label for="service" class="form-label"
+                   style="top:14px;font-size:0.85rem;color:var(--cream-dim)">
+              Service Interested In
+            </label>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <textarea id="message" name="message" rows="4" class="form-input"
+                      placeholder="Your Message" style="resize:none"></textarea>
+            <label for="message" class="form-label">Message (Optional)</label>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-gold w-full justify-center">
+            ✉ Send Enquiry
+          </button>
+
+          <!-- Validation messages -->
+          <div id="form-error" class="hidden text-red-400 text-xs text-center pt-2">
+            Please fill in all required fields.
+          </div>
+        </form>
+
+        <!-- Success state (hidden by default) -->
+        <div id="form-success" class="hidden flex flex-col items-center justify-center
+                                      py-16 gap-4 text-center">
+          <div class="success-icon w-16 h-16 rounded-full flex items-center justify-center text-3xl"
+               style="background:rgba(201,165,90,0.15);border:1px solid var(--glass-border)">
+            ✓
+          </div>
+          <h3 class="font-display text-2xl" style="color:var(--cream)">
+            Enquiry Sent!
+          </h3>
+          <p class="text-sm max-w-xs" style="color:var(--cream-dim)">
+            Thank you! We'll get back to you very soon to confirm your appointment.
+          </p>
+          <a href="tel:08310970282" class="btn-gold mt-2 text-xs">
+            Or Call Us Directly
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████████████████████████████████████████████
+     FOOTER
+     ████████████████████████████████████████████ -->
+<footer class="py-16 border-t" style="border-color:var(--glass-border);background:var(--noir-2)">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 border border-gold-500 flex items-center justify-center">
+            <span class="font-display text-xl font-bold text-gold-500">B</span>
+          </div>
+          <div>
+            <div class="font-display text-sm font-semibold" style="color:var(--cream)">B Plus Professional</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase" style="color:var(--gold)">Unisex Salon · Pune</div>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed" style="color:var(--cream-dim)">
+          Pune's most trusted unisex salon, delivering premium beauty and grooming
+          services with passion and expertise.
+        </p>
+        <div class="flex items-center gap-2 mt-4">
+          <span class="stars text-sm">★★★★★</span>
+          <span class="text-xs" style="color:var(--gold)">4.9 · 118 Reviews</span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-xs uppercase tracking-widest mb-5" style="color:var(--gold)">Quick Links</h4>
+        <div class="space-y-3">
+          <a href="#services" class="block text-sm transition-colors hover:text-gold-400"
+             style="color:var(--cream-dim)">Services</a>
+          <a href="#gallery" class="block text-sm transition-colors hover:text-gold-400"
+             style="color:var(--cream-dim)">Gallery</a>
+          <a href="#testimonials" class="block text-sm transition-colors hover:text-gold-400"
+             style="color:var(--cream-dim)">Reviews</a>
+          <a href="#contact" class="block text-sm transition-colors hover:text-gold-400"
+             style="color:var(--cream-dim)">Contact</a>
+          <a href="https://www.instagram.com/bplus_unisex_salon/" target="_blank"
+             class="block text-sm transition-colors hover:text-gold-400"
+             style="color:var(--cream-dim)">Instagram</a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-xs uppercase tracking-widest mb-5" style="color:var(--gold)">Contact Us</h4>
+        <div class="space-y-3 text-sm" style="color:var(--cream-dim)">
+          <div>
+            <span style="color:var(--gold)">📍</span>
+            Urban Nest by VTP, Undri, Pune — 411060
+          </div>
+          <div>
+            <span style="color:var(--gold)">📞</span>
+            <a href="tel:08310970282" class="hover:text-gold-400 transition-colors">083109 70282</a>
+          </div>
+          <div>
+            <span style="color:var(--gold)">🕙</span>
+            Open Daily · Until 10 PM
+          </div>
+        </div>
+        <a href="tel:08310970282"
+           class="btn-gold inline-flex mt-6 text-xs py-2.5 px-5">
+          📞 Book Now
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+         style="border-color:var(--glass-border)">
+      <p class="text-xs" style="color:var(--cream-dim)">
+        © 2025 B Plus Professional Unisex Salon, Pune. All rights reserved.
+      </p>
+      <p class="text-xs" style="color:var(--cream-dim)">
+        Crafted with ❤️ for Pune's finest salon
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ████████████████████████████████████████████
+     FLOATING ACTION BUTTONS
+     ████████████████████████████████████████████ -->
+<div id="fab-wa" class="fab" onclick="window.open('https://wa.me/918310970282','_blank')"
+     title="WhatsApp Us" role="button" aria-label="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.856L.054 23.999l6.316-1.657A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.902 0-3.679-.526-5.198-1.437l-.371-.219-3.853 1.012 1.029-3.752-.241-.384A9.96 9.96 0 012 12C2 6.478 6.478 2 12 2s10 4.478 10 10-4.478 10-10 10z"/>
+  </svg>
+</div>
+
+<div id="fab-call" class="fab" onclick="window.location.href='tel:08310970282'"
+     title="Call Us" role="button" aria-label="Call">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="#07060A">
+    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+  </svg>
+</div>
+
+<!-- ████████████████████████████████████████████
+     JAVASCRIPT
+     ████████████████████████████████████████████ -->
+<script>
+  /* ── Dark / Light mode ──────────────────────────────── */
+  let isDark = true;
+  function toggleTheme() {
+    isDark = !isDark;
+    document.documentElement.classList.toggle('light', !isDark);
+    document.getElementById('body').classList.toggle('light', !isDark);
+  }
+
+  /* ── Navbar scroll behaviour ────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 60) {
+      navbar.classList.add('scrolled');
+      navbar.style.paddingTop = '12px';
+      navbar.style.paddingBottom = '12px';
+    } else {
+      navbar.classList.remove('scrolled');
+      navbar.style.paddingTop = '';
+      navbar.style.paddingBottom = '';
+    }
+    // Active nav link highlight
+    const sections = ['hero','services','why-us','gallery','testimonials','contact'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 120) current = id;
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active',
+        link.getAttribute('href') === '#' + current);
+    });
+    lastScroll = y;
+  }, { passive: true });
+
+  /* ── Mobile menu ────────────────────────────────────── */
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+
+  /* ── Scroll reveal (Intersection Observer) ──────────── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        // Animate counters when stat section visible
+        if (entry.target.hasAttribute('data-target')) {
+          animateCounter(entry.target);
+        }
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
+    .forEach(el => revealObserver.observe(el));
+
+  /* ── Counter animation ──────────────────────────────── */
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    if (!target) return;
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current + (target >= 500 ? '+' : '');
+      if (current >= target) clearInterval(interval);
+    }, 20);
+    el.removeAttribute('data-target');
+  }
+
+  /* ── Testimonial Carousel ───────────────────────────── */
+  const track = document.getElementById('testimonial-track');
+  const cards = track.querySelectorAll('.testimonial-card');
+  let currentIndex = 0;
+  let autoplay;
+  let startX = 0;
+
+  function getVisible() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
+  }
+
+  function buildDots() {
+    const container = document.getElementById('carousel-dots');
+    container.innerHTML = '';
+    const total = Math.ceil(cards.length / getVisible());
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'w-2 h-2 rounded-full transition-all duration-300';
+      dot.style.background = i === 0 ? 'var(--gold)' : 'var(--glass-border)';
+      dot.style.transform = i === 0 ? 'scale(1.4)' : 'scale(1)';
+      dot.onclick = () => goTo(i);
+      dot.setAttribute('aria-label', `Slide ${i + 1}`);
+      container.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    document.querySelectorAll('#carousel-dots button').forEach((dot, i) => {
+      const active = i === Math.floor(currentIndex / getVisible());
+      dot.style.background = active ? 'var(--gold)' : 'var(--glass-border)';
+      dot.style.transform = active ? 'scale(1.4)' : 'scale(1)';
+    });
+  }
+
+  function goTo(groupIndex) {
+    currentIndex = groupIndex * getVisible();
+    currentIndex = Math.min(currentIndex, cards.length - getVisible());
+    const pct = (currentIndex / cards.length) * 100;
+    track.style.transform = `translateX(-${pct}%)`;
+    updateDots();
+  }
+
+  function moveCarousel(dir) {
+    const visible = getVisible();
+    currentIndex = Math.max(0, Math.min(currentIndex + dir, cards.length - visible));
+    const pct = (currentIndex / cards.length) * 100;
+    track.style.transform = `translateX(-${pct}%)`;
+    updateDots();
+    resetAutoplay();
+  }
+
+  function startAutoplay() {
+    autoplay = setInterval(() => {
+      const visible = getVisible();
+      if (currentIndex + visible >= cards.length) currentIndex = 0;
+      else currentIndex++;
+      const pct = (currentIndex / cards.length) * 100;
+      track.style.transform = `translateX(-${pct}%)`;
+      updateDots();
+    }, 4000);
+  }
+  function resetAutoplay() {
+    clearInterval(autoplay);
+    startAutoplay();
+  }
+
+  // Touch / drag support
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) moveCarousel(diff > 0 ? 1 : -1);
+  });
+
+  // Mouse drag
+  let isDragging = false, mouseStartX = 0;
+  track.addEventListener('mousedown', e => { isDragging = true; mouseStartX = e.clientX; });
+  track.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = mouseStartX - e.clientX;
+    if (Math.abs(diff) > 50) moveCarousel(diff > 0 ? 1 : -1);
+  });
+  track.addEventListener('mouseleave', () => { isDragging = false; });
+
+  // Pause on hover
+  const wrapper = document.getElementById('testimonial-wrapper');
+  wrapper.addEventListener('mouseenter', () => clearInterval(autoplay));
+  wrapper.addEventListener('mouseleave', startAutoplay);
+
+  // Init
+  buildDots(); startAutoplay();
+  window.addEventListener('resize', buildDots);
+
+  /* ── Contact form ───────────────────────────────────── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+
+    const errorEl = document.getElementById('form-error');
+    if (!name || !phone || !service) {
+      errorEl.classList.remove('hidden');
+      return;
+    }
+    errorEl.classList.add('hidden');
+
+    // Show success
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('form-success').classList.remove('hidden');
+  }
+
+  /* ── Parallax on hero orbs ──────────────────────────── */
+  window.addEventListener('mousemove', e => {
+    const { clientX: x, clientY: y } = e;
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    const orbs = document.querySelectorAll('.orb');
+    orbs.forEach((orb, i) => {
+      const factor = (i + 1) * 0.01;
+      orb.style.transform =
+        `translate(${(x - cx) * factor}px, ${(y - cy) * factor}px)`;
+    });
+  }, { passive: true });
+
+  /* ── Magnetic hover on buttons (desktop) ─────────────── */
+  document.querySelectorAll('.btn-gold, .btn-outline, .btn-liquid').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) * 0.15;
+      const dy = (e.clientY - cy) * 0.15;
+      // Don't override btn-liquid's own transform chain, just nudge
+      if (btn.classList.contains('btn-liquid')) {
+        btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.02)`;
+      } else {
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+</script>
+
+<!-- ████████████████████████████████████████████
+     WEBGL SHADER — ported from WebGLShader.tsx
+     Uses Three.js r128 (same CDN as project)
+     ████████████████████████████████████████████ -->
+<script>
+(function initHeroShader() {
+  if (typeof THREE === 'undefined') return; // graceful fallback
+
+  const canvas = document.getElementById('hero-shader-canvas');
+  if (!canvas) return;
+
+  /* ── Shaders (verbatim from WebGLShader component) ─── */
+  const vertexShader = `
+    attribute vec3 position;
+    void main() {
+      gl_Position = vec4(position, 1.0);
+    }
+  `;
+
+  const fragmentShader = `
+    precision highp float;
+    uniform vec2 resolution;
+    uniform float time;
+    uniform float xScale;
+    uniform float yScale;
+    uniform float distortion;
+
+    void main() {
+      vec2 p = (gl_FragCoord.xy * 2.0 - resolution) / min(resolution.x, resolution.y);
+
+      float d = length(p) * distortion;
+
+      float rx = p.x * (1.0 + d);
+      float gx = p.x;
+      float bx = p.x * (1.0 - d);
+
+      float r = 0.05 / abs(p.y + sin((rx + time) * xScale) * yScale);
+      float g = 0.05 / abs(p.y + sin((gx + time) * xScale) * yScale);
+      float b = 0.05 / abs(p.y + sin((bx + time) * xScale) * yScale);
+
+      gl_FragColor = vec4(r, g, b, 1.0);
+    }
+  `;
+
+  /* ── Three.js scene setup ──────────────────────────── */
+  const scene    = new THREE.Scene();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(new THREE.Color(0x000000));
+
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, -1);
+
+  const uniforms = {
+    resolution:  { value: [window.innerWidth, window.innerHeight] },
+    time:        { value: 0.0  },
+    xScale:      { value: 1.0  },   /* wave frequency */
+    yScale:      { value: 0.45 },   /* wave amplitude — slightly tighter for elegance */
+    distortion:  { value: 0.06 },   /* chromatic aberration amount */
+  };
+
+  /* Full-screen quad (two triangles) */
+  const positions = new THREE.BufferAttribute(new Float32Array([
+    -1,-1,0,  1,-1,0,  -1,1,0,
+     1,-1,0,  -1,1,0,   1,1,0,
+  ]), 3);
+  const geometry  = new THREE.BufferGeometry();
+  geometry.setAttribute('position', positions);
+
+  const material = new THREE.RawShaderMaterial({
+    vertexShader,
+    fragmentShader,
+    uniforms,
+    side: THREE.DoubleSide,
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+
+  /* ── Resize handler ─────────────────────────────────── */
+  function handleResize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    uniforms.resolution.value = [w, h];
+  }
+  handleResize();
+  window.addEventListener('resize', handleResize, { passive: true });
+
+  /* ── Animation loop ─────────────────────────────────── */
+  let rafId;
+  function animate() {
+    uniforms.time.value += 0.008; /* slightly slower = more luxurious feel */
+    renderer.render(scene, camera);
+    rafId = requestAnimationFrame(animate);
+  }
+  animate();
+
+  /* ── Pause when hero scrolls out of view (perf) ─────── */
+  const heroEl = document.getElementById('hero');
+  const pauseObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      if (!rafId) animate();
+    } else {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }, { threshold: 0 });
+  if (heroEl) pauseObserver.observe(heroEl);
+
+  /* ── Cleanup on page unload ─────────────────────────── */
+  window.addEventListener('beforeunload', () => {
+    cancelAnimationFrame(rafId);
+    pauseObserver.disconnect();
+    window.removeEventListener('resize', handleResize);
+    scene.remove(mesh);
+    geometry.dispose();
+    material.dispose();
+    renderer.dispose();
+  });
+})();
+</script>
+
+</body>
+</html>
